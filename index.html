@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análise de dados para pesquisas | Víctor Marcellus</title>
+<meta name="description" content="Exemplos de análises estatísticas, serviços, preços e como contratar apoio em análise de dados para TCC, PIC, PIBIC e pós-graduação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@700&display=swap">
+<style>
+:root{
+  --navy:#12355B; --navy-dark:#0B2440; --gold:#FFC857; --cream:#FFF3D6;
+  --ink:#16202B; --muted:#4A5968; --line:#D5DEE8; --bg:#FFFFFF; --bg-alt:#F4F7FA;
+  --font-head:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-body:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:var(--font-head);line-height:1.15;margin:0;color:var(--navy)}
+p{margin:0 0 12px}
+a{color:var(--navy)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+section.alt{background:var(--bg-alt)}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.lead{font-size:19px;color:var(--muted);max-width:680px;margin-bottom:32px}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px}
+.brand{font-family:var(--font-head);font-size:19px;color:#fff;text-decoration:none}
+.nav{display:flex;gap:22px;align-items:center}
+.nav a{color:#fff;text-decoration:none;font-size:15px}
+.nav a:hover{color:var(--gold)}
+@media(max-width:820px){.nav .link{display:none}}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--navy);cursor:pointer;font-family:var(--font-body)}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:var(--navy-dark);border-color:var(--navy-dark)}
+.btn-gold{background:var(--gold);color:var(--navy-dark);border-color:var(--gold)}
+.btn-gold:hover{background:#FFD680;border-color:#FFD680}
+.btn-ghost{background:transparent;color:var(--navy)}
+.btn-ghost:hover{background:var(--navy);color:#fff}
+.btn-light{background:transparent;color:#fff;border-color:#fff}
+.btn-light:hover{background:#fff;color:var(--navy)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn-primary:focus-visible,.btn-ghost:focus-visible{outline-color:var(--navy)}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding:72px 0 64px}
+.hero .eyebrow{color:var(--gold)}
+.hero h1{color:#fff;font-size:clamp(36px,6.5vw,64px);max-width:760px;margin-bottom:20px}
+.hero p.sub{font-size:20px;max-width:640px;color:#E6EDF5;margin-bottom:28px}
+.hero .actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.hero .who{font-size:15px;color:#C9D6E4;margin:0}
+
+/* cartões de exemplo */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:23px}
+.tag{align-self:flex-start;background:var(--cream);color:var(--navy-dark);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.card .for,.card .meta{font-size:15px;color:var(--muted);margin:0}
+.result{background:var(--bg-alt);border-radius:10px;padding:12px 14px;font-size:15px;margin:0}
+.card .btn{margin-top:auto;align-self:flex-start}
+.note{font-size:15px;color:var(--muted);margin-top:24px;max-width:760px}
+
+/* serviços */
+.price{font-family:var(--font-head);font-size:32px;color:var(--navy);margin:0}
+.price small{font-family:var(--font-body);font-size:15px;color:var(--muted);font-weight:400}
+.list{margin:0;padding-left:20px;font-size:16px}
+.list li{margin-bottom:6px}
+.steps{margin:0;padding-left:22px;font-size:15px;color:var(--ink)}
+.steps li{margin-bottom:6px}
+h4{font-size:15px;margin:6px 0 2px;color:var(--navy);font-family:var(--font-body);text-transform:uppercase;letter-spacing:.04em}
+.rules{margin-top:28px;background:var(--cream);border-radius:14px;padding:22px 24px}
+.rules h3{font-size:21px;margin-bottom:10px}
+.rules ul{margin:0;padding-left:20px}
+.rules li{margin-bottom:6px}
+
+/* briefing e formulário */
+.two{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-bottom:36px}
+.two .card h3{font-size:22px}
+form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+form .full{grid-column:1/-1}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #8B9BAB;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+.form-actions{display:flex;flex-wrap:wrap;gap:12px}
+.warn{font-size:15px;color:var(--muted);margin:0}
+
+/* faq */
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--navy);line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{padding:0 20px 16px;margin:0;color:var(--ink)}
+
+/* contato */
+.contact{background:var(--navy);color:#fff}
+.contact h2{color:#fff}
+.contact .lead{color:#E6EDF5}
+.contact .actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:24px}
+.contact p.small{font-size:15px;color:#C9D6E4}
+.contact a.plain{color:var(--gold)}
+
+/* botão flutuante */
+.float{position:fixed;right:16px;bottom:16px;z-index:30;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+@media(min-width:821px){.float{display:none}}
+footer{padding:28px 0 90px;font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Víctor Marcellus</a>
+    <nav class="nav" aria-label="Principal">
+      <a class="link" href="#exemplos">Exemplos</a>
+      <a class="link" href="#servicos">Serviços e preços</a>
+      <a class="link" href="#briefing">Antes de me chamar</a>
+      <a class="link" href="#duvidas">Dúvidas</a>
+      <a class="btn btn-gold" href="#briefing" style="min-height:40px;padding:0 16px">Pedir orçamento</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Análise de dados para TCC, PIC, PIBIC e pós-graduação</div>
+    <h1>Seus dados, com respostas claras para a sua pesquisa.</h1>
+    <p class="sub">Eu faço a análise estatística e explico cada passo, para você apresentar o seu trabalho com segurança. Veja abaixo exemplos do que entrego e quanto custa.</p>
+    <div class="actions">
+      <a class="btn btn-gold" href="#exemplos">Ver exemplos</a>
+      <a class="btn btn-light" href="#briefing">Pedir orçamento</a>
+    </div>
+    <p class="who">Víctor Marcellus · graduando em Estatística · análises em R · preços para estudantes</p>
+  </div>
+</div>
+
+<section id="exemplos">
+  <div class="wrap">
+    <div class="eyebrow">Portfólio</div>
+    <h2>Exemplos de análises que podem interessar</h2>
+    <p class="lead">Todos usam dados públicos e mostram o tipo de entrega: a pergunta, o método, o resultado em linguagem simples e os limites da análise. Escolha o mais parecido com a sua pesquisa.</p>
+
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Saúde · serviços A e B</span>
+        <h3>Mais consultas de pré-natal, menos bebês com baixo peso?</h3>
+        <p class="for">Para quem pesquisa saúde coletiva, enfermagem, nutrição ou epidemiologia.</p>
+        <p>Perfil dos nascimentos no Paraná em 2024 e comparação entre gestantes com e sem pré-natal, com tabelas, gráficos e um modelo de regressão.</p>
+        <p class="result"><strong>No exemplo:</strong> entre nascimentos únicos e a termo, o baixo peso ocorreu em 3,3% dos casos com 7 ou mais consultas e em 8,1% dos casos sem pré-natal.</p>
+        <p class="meta">Métodos: análise descritiva, qui-quadrado e regressão logística.</p>
+        <a class="btn btn-ghost" href="https://github.com/Victor-Marcellus/prenatal-peso-parana-2024">Ver relatório e código</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Painel interativo · serviço C</span>
+        <h3>Painel de nascimentos no Paraná</h3>
+        <p class="for">Para quem precisa mostrar dados a quem não é da estatística: banca, gestores, clientes.</p>
+        <p>Quem abre o painel escolhe filtros, como tipo de gravidez e idade da mãe, e os gráficos e a tabela se atualizam na hora.</p>
+        <p class="result"><strong>No exemplo:</strong> três abas (peso ao nascer, baixo peso e tabela) e indicadores que mudam conforme o filtro.</p>
+        <p class="meta">Ferramenta: R com Shiny, publicado com um link.</p>
+        <a class="btn btn-ghost" id="painel-link" href="https://github.com/Victor-Marcellus/painel-nascimentos-parana-2024">Ver painel e código</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Agrárias · serviço B</span>
+        <h3>A adubação com N, P e K muda a produção?</h3>
+        <p class="for">Para quem faz experimentos de campo ou casa de vegetação, em Agronomia e áreas próximas.</p>
+        <p>ANOVA com três fatores em blocos, com interações, verificação dos pressupostos e explicação do delineamento.</p>
+        <p class="result"><strong>No exemplo:</strong> o nitrogênio aumentou a produção em 5,6 libras por parcela e o potássio a reduziu em 4,0. O fósforo não mostrou efeito, e não houve interação entre os nutrientes.</p>
+        <p class="meta">Métodos: ANOVA com blocos, Shapiro-Wilk e Bartlett.</p>
+        <a class="btn btn-ghost" href="https://github.com/Victor-Marcellus/anova-adubacao-npk">Ver relatório e código</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Zootecnia · serviço B</span>
+        <h3>A dieta muda o ganho de peso de suínos?</h3>
+        <p class="for">Para quem pesquisa nutrição e produção animal, em Zootecnia e Medicina Veterinária.</p>
+        <p>ANOVA com dois fatores (dieta e sexo) em blocos (baias), com comparação entre dietas pelo teste de Tukey.</p>
+        <p class="result"><strong>No exemplo:</strong> não houve evidência de efeito da dieta nem do sexo. O relatório mostra como contar um resultado assim com honestidade: não achar efeito não prova que as dietas sejam iguais.</p>
+        <p class="meta">Métodos: ANOVA com blocos, Tukey, Shapiro-Wilk e Bartlett.</p>
+        <a class="btn btn-ghost" href="https://github.com/Victor-Marcellus/anova-suinos-dieta-sexo">Ver relatório e código</a>
+      </article>
+    </div>
+    <p class="note">Os resultados valem apenas para esses dados públicos e servem para mostrar o formato da entrega. Não são recomendações técnicas. O relatório da sua pesquisa segue a mesma estrutura.</p>
+  </div>
+</section>
+
+<section id="servicos" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Serviços</div>
+    <h2>O que eu faço e quanto custa</h2>
+    <p class="lead">Valores iniciais para estudantes. O preço final é combinado por escrito depois que eu vir a sua base e a pergunta da pesquisa, e antes de começar.</p>
+
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Serviço A</span>
+        <h3>Análise descritiva</h3>
+        <p class="price">R$ 150 a 250</p>
+        <p class="meta">Prazo: cerca de 4 dias</p>
+        <p>Para organizar e descrever os dados da sua pesquisa.</p>
+        <h4>Inclui</h4>
+        <ul class="list">
+          <li>Limpeza e organização da base</li>
+          <li>Tabelas e gráficos</li>
+          <li>Resumo dos resultados em linguagem simples</li>
+        </ul>
+        <h4>Etapas</h4>
+        <ol class="steps">
+          <li>Conversa inicial pelo WhatsApp (cerca de 15 minutos) para entender a pesquisa.</li>
+          <li>Você envia a base e o briefing (veja mais abaixo).</li>
+          <li>Combinamos escopo, prazo e preço por escrito. Pagamento de 50% para começar.</li>
+          <li>Eu faço a análise.</li>
+          <li>Reunião online de entrega (cerca de 30 minutos): explico as tabelas e os gráficos.</li>
+          <li>Uma rodada de ajustes e pagamento dos 50% finais.</li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <span class="tag">Serviço B</span>
+        <h3>Análise para pesquisa</h3>
+        <p class="price">R$ 350 a 600</p>
+        <p class="meta">Prazo: 7 a 10 dias</p>
+        <p>Para testar hipóteses e responder à pergunta principal da pesquisa.</p>
+        <h4>Inclui</h4>
+        <ul class="list">
+          <li>Escolha do método, com justificativa</li>
+          <li>Verificação dos pressupostos</li>
+          <li>Testes, ANOVA ou regressão</li>
+          <li>Relatório explicado e código em R para reproduzir</li>
+          <li>Reunião para você entender e defender os resultados</li>
+        </ul>
+        <h4>Etapas</h4>
+        <ol class="steps">
+          <li>Reunião inicial online (cerca de 30 minutos): pergunta da pesquisa, variáveis e método pedido pelo orientador.</li>
+          <li>Você envia a base e o briefing.</li>
+          <li>Combinamos escopo, prazo e preço por escrito. Pagamento de 50% para começar.</li>
+          <li>Eu faço a análise: método, pressupostos e testes.</li>
+          <li>Reunião de explicação (45 a 60 minutos): resultados e como apresentá-los.</li>
+          <li>Uma rodada de ajustes, entrega final e pagamento dos 50% finais.</li>
+        </ol>
+      </article>
+
+      <article class="card">
+        <span class="tag">Serviço C</span>
+        <h3>Painel interativo</h3>
+        <p class="price">R$ 800 a 1.200</p>
+        <p class="meta">Prazo: cerca de 3 semanas</p>
+        <p>Para apresentar seus dados de forma visual e fácil de explorar.</p>
+        <h4>Inclui</h4>
+        <ul class="list">
+          <li>Painel em Shiny com até 3 telas e filtros</li>
+          <li>Publicação com um link de acesso</li>
+          <li>Orientação rápida de uso</li>
+        </ul>
+        <p class="meta">Hospedagem e manutenção continuada não estão incluídas.</p>
+        <h4>Etapas</h4>
+        <ol class="steps">
+          <li>Reunião de definição (cerca de 45 minutos): o que o painel deve mostrar e para quem.</li>
+          <li>Você envia a base e o briefing.</li>
+          <li>Combinamos escopo, prazo e preço por escrito. Pagamento de 50% para começar.</li>
+          <li>Primeira versão para você validar, em um link de teste.</li>
+          <li>Uma rodada de ajustes e publicação da versão final.</li>
+          <li>Reunião curta de orientação (cerca de 30 minutos) e pagamento dos 50% finais.</li>
+        </ol>
+      </article>
+    </div>
+
+    <div class="rules">
+      <h3>Regras para todos os serviços</h3>
+      <ul>
+        <li>Escopo, prazo e preço por escrito antes de começar.</li>
+        <li>50% no início e 50% na entrega.</li>
+        <li>Uma rodada de ajustes está incluída. Ajustes extras são combinados à parte.</li>
+        <li>Eu faço e explico a análise. A redação do trabalho, a discussão e as conclusões são suas.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="briefing">
+  <div class="wrap">
+    <div class="eyebrow">Antes de me chamar</div>
+    <h2>O que me enviar para eu entender a sua pesquisa</h2>
+    <p class="lead">Quanto mais claro o que você quer descobrir e como os dados estão organizados, mais rápido e mais barato fica o trabalho. Separe estas informações antes da nossa conversa.</p>
+
+    <div class="two">
+      <div class="card">
+        <h3>1. O que os dados devem responder</h3>
+        <ul class="list">
+          <li>Qual é a <strong>pergunta principal</strong> da pesquisa? Escreva em uma frase.</li>
+          <li>Qual resultado você quer explicar ou comparar, e quais variáveis podem influenciá-lo?</li>
+          <li>Como os dados foram coletados? Experimento com repetições ou blocos, questionário, prontuários, dados públicos?</li>
+          <li>Seu orientador ou a banca pede algum método específico, como ANOVA com Tukey ou regressão logística?</li>
+          <li>O que você precisa receber no final: tabelas e gráficos para o texto, interpretação, um painel?</li>
+          <li>Qual é o prazo: entrega, qualificação ou defesa?</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2. Como preparar a base de dados</h3>
+        <ul class="list">
+          <li>Envie uma <strong>cópia</strong> em planilha (.xlsx) ou .csv, nunca o arquivo original.</li>
+          <li>Uma linha para cada pessoa, animal, parcela ou observação, e uma coluna para cada variável. Títulos na primeira linha e sem células mescladas.</li>
+          <li>Inclua um <strong>dicionário simples</strong>: o que significa cada coluna, a unidade de medida e o que significam os códigos (por exemplo, 1 = macho, 2 = fêmea).</li>
+          <li>Para valores que faltam, deixe a célula vazia ou use sempre o mesmo código e me avise qual.</li>
+          <li>Se há pessoas na pesquisa, retire nome, CPF, telefone, endereço e qualquer dado que as identifique. A pesquisa deve seguir as regras de ética da sua instituição.</li>
+        </ul>
+      </div>
+    </div>
+
+    <form id="form-briefing" novalidate>
+      <div class="full">
+        <h3 style="font-size:24px;margin-bottom:4px">Monte a sua mensagem</h3>
+        <p class="warn">Preencha e envie pelo WhatsApp ou por e-mail. A base de dados não vai por aqui: depois da nossa conversa, combinamos como enviar o arquivo.</p>
+      </div>
+      <div>
+        <label for="nome">Seu nome</label>
+        <input id="nome" name="nome" autocomplete="name" required>
+      </div>
+      <div>
+        <label for="nivel">Nível</label>
+        <select id="nivel" name="nivel">
+          <option>TCC</option>
+          <option>PIC ou PIBIC</option>
+          <option>Mestrado</option>
+          <option>Doutorado</option>
+          <option>Outro</option>
+        </select>
+      </div>
+      <div>
+        <label for="area">Curso ou área da pesquisa</label>
+        <input id="area" name="area" placeholder="Ex.: Zootecnia, nutrição de suínos">
+      </div>
+      <div>
+        <label for="servico">Serviço de interesse</label>
+        <select id="servico" name="servico">
+          <option>Ainda não sei, quero conversar</option>
+          <option>A: Análise descritiva</option>
+          <option>B: Análise para pesquisa</option>
+          <option>C: Painel interativo</option>
+        </select>
+      </div>
+      <div class="full">
+        <label for="pergunta">Pergunta principal: o que os dados devem responder?</label>
+        <textarea id="pergunta" name="pergunta" required placeholder="Ex.: A dieta com farelo X aumenta o ganho de peso dos animais em comparação com a dieta padrão?"></textarea>
+      </div>
+      <div>
+        <label for="base">Situação da base de dados</label>
+        <select id="base" name="base">
+          <option>Já tenho a base pronta</option>
+          <option>Ainda estou coletando os dados</option>
+          <option>Tenho os dados, mas desorganizados</option>
+          <option>Ainda não tenho dados</option>
+        </select>
+      </div>
+      <div>
+        <label for="prazo">Prazo</label>
+        <input id="prazo" name="prazo" placeholder="Ex.: entrega em 30/03">
+      </div>
+      <div class="full form-actions">
+        <button class="btn btn-primary" type="button" id="enviar-wa">Enviar pelo WhatsApp</button>
+        <button class="btn btn-ghost" type="button" id="enviar-email">Enviar por e-mail</button>
+      </div>
+      <p class="warn full" id="aviso" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<section id="duvidas" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Dúvidas frequentes</div>
+    <h2>Antes de decidir</h2>
+    <div style="max-width:780px;margin-top:24px">
+      <details>
+        <summary>Você escreve o meu TCC ou a minha dissertação?</summary>
+        <p>Não. Eu faço e explico a análise estatística. A redação do trabalho, a discussão e as conclusões são suas. Por isso há reuniões de explicação: para você entender e defender cada resultado.</p>
+      </details>
+      <details>
+        <summary>Preciso entender de estatística?</summary>
+        <p>Não. Explico tudo em linguagem simples, e o relatório traz as conclusões em frases e gráficos.</p>
+      </details>
+      <details>
+        <summary>O que eu recebo no final?</summary>
+        <p>Um relatório em PDF com a pergunta, o método, os resultados em linguagem simples e as limitações da análise. Nos serviços B e C, você recebe também o código em R.</p>
+      </details>
+      <details>
+        <summary>E se o resultado não for o que eu esperava?</summary>
+        <p>Eu relato o que os dados mostram. Não encontrar efeito também é um resultado válido, como no exemplo dos suínos. Não ajusto a análise para chegar a um resultado desejado.</p>
+      </details>
+      <details>
+        <summary>Meus dados ficam seguros?</summary>
+        <p>Uso a base apenas para a sua análise, não divulgo dados nem resultados e não publico nada da sua pesquisa. Combinamos isso por escrito antes de começar. Por isso, retire da base qualquer dado que identifique pessoas.</p>
+      </details>
+      <details>
+        <summary>Como funciona o pagamento?</summary>
+        <p>Depois do orçamento combinado por escrito, 50% antes de começar e 50% na entrega. As formas de pagamento combinamos na conversa.</p>
+      </details>
+      <details>
+        <summary>Os exemplos são trabalhos de clientes?</summary>
+        <p>Não. Usam dados públicos, só para mostrar o tipo de entrega.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contato">
+  <div class="wrap">
+    <h2>Vamos conversar sobre a sua pesquisa?</h2>
+    <p class="lead">Orçamento sem compromisso. Conte a sua pergunta e eu digo o que dá para fazer, em quanto tempo e por quanto.</p>
+    <div class="actions">
+      <a class="btn btn-gold" href="https://wa.me/5543998389415?text=Ol%C3%A1%2C%20V%C3%ADctor!%20Vim%20pelo%20seu%20site%20de%20exemplos%20de%20an%C3%A1lise%20de%20dados%20e%20gostaria%20de%20um%20or%C3%A7amento.">Chamar no WhatsApp</a>
+      <a class="btn btn-light" href="mailto:ra141350@uem.br">ra141350@uem.br</a>
+    </div>
+    <p class="small">Código e relatórios dos exemplos: <a class="plain" href="https://github.com/Victor-Marcellus">github.com/Victor-Marcellus</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Víctor Marcellus · graduando em Estatística · análise de dados em R</div>
+</footer>
+
+<a class="btn btn-gold float" href="https://wa.me/5543998389415?text=Ol%C3%A1%2C%20V%C3%ADctor!%20Vim%20pelo%20seu%20site%20de%20exemplos%20de%20an%C3%A1lise%20de%20dados%20e%20gostaria%20de%20um%20or%C3%A7amento.">WhatsApp</a>
+
+<script>
+// Para mudar contatos ou o link do painel, edite só estas três linhas.
+// (Os botões de WhatsApp e e-mail acima também têm o número e o e-mail no próprio endereço.)
+var WHATSAPP = "5543998389415";
+var EMAIL = "ra141350@uem.br";
+var LINK_PAINEL = ""; // cole aqui o link do painel publicado, entre aspas
+
+if (LINK_PAINEL) {
+  var a = document.getElementById("painel-link");
+  a.href = LINK_PAINEL;
+  a.textContent = "Abrir o painel";
+}
+
+function montarMensagem() {
+  var f = document.getElementById("form-briefing");
+  var aviso = document.getElementById("aviso");
+  if (!f.nome.value.trim() || !f.pergunta.value.trim()) {
+    aviso.textContent = "Preencha pelo menos o seu nome e a pergunta principal.";
+    return null;
+  }
+  aviso.textContent = "";
+  var linhas = [
+    "Olá, Víctor! Vim pelo seu site de exemplos de análise de dados.",
+    "",
+    "Nome: " + f.nome.value.trim(),
+    "Nível: " + f.nivel.value,
+    "Curso ou área: " + (f.area.value.trim() || "não informado"),
+    "Serviço de interesse: " + f.servico.value,
+    "Pergunta principal: " + f.pergunta.value.trim(),
+    "Situação da base: " + f.base.value,
+    "Prazo: " + (f.prazo.value.trim() || "não informado")
+  ];
+  return linhas.join("\n");
+}
+
+document.getElementById("enviar-wa").addEventListener("click", function () {
+  var msg = montarMensagem();
+  if (msg) window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+});
+
+document.getElementById("enviar-email").addEventListener("click", function () {
+  var msg = montarMensagem();
+  if (msg) window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Orçamento de análise de dados") + "&body=" + encodeURIComponent(msg);
+});
+</script>
+</body>
+</html>
