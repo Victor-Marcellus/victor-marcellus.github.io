@@ -65,7 +65,7 @@ h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
 .tag{align-self:flex-start;background:var(--cream);color:var(--navy-dark);font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
 .card .for,.card .meta{font-size:15px;color:var(--muted);margin:0}
 .result{background:var(--bg-alt);border-radius:10px;padding:12px 14px;font-size:15px;margin:0}
-.card .btn{margin-top:auto;align-self:flex-start}
+.card > .btn{margin-top:auto;align-self:flex-start}
 .note{font-size:15px;color:var(--muted);margin-top:24px;max-width:760px}
 
 /* serviços */
@@ -151,23 +151,23 @@ footer{padding:28px 0 90px;font-size:14px;color:var(--muted)}
 
     <div class="grid">
       <article class="card">
-        <span class="tag">Saúde · serviços A e B</span>
-        <h3>Mais consultas de pré-natal, menos bebês com baixo peso?</h3>
-        <p class="for">Para quem pesquisa saúde coletiva, enfermagem, nutrição ou epidemiologia.</p>
-        <p>Perfil dos nascimentos no Paraná em 2024 e comparação entre gestantes com e sem pré-natal, com tabelas, gráficos e um modelo de regressão.</p>
-        <p class="result"><strong>No exemplo:</strong> entre nascimentos únicos e a termo, o baixo peso ocorreu em 3,3% dos casos com 7 ou mais consultas e em 8,1% dos casos sem pré-natal.</p>
-        <p class="meta">Métodos: análise descritiva, qui-quadrado e regressão logística.</p>
-        <a class="btn btn-ghost" href="https://github.com/Victor-Marcellus/prenatal-peso-parana-2024">Ver relatório e código</a>
+        <span class="tag">Questionário · serviço A</span>
+        <h3>Como as pessoas respondem a uma escala Likert?</h3>
+        <p class="for">Para quem usa questionário no TCC ou na pesquisa: psicologia, administração, enfermagem, educação física e outras áreas.</p>
+        <p>Análise descritiva de um questionário com 2.800 respondentes: perfil de quem respondeu, distribuição das respostas em cada item e um escore resumo, com tabelas e gráficos.</p>
+        <p class="result"><strong>No exemplo:</strong> em cinco itens de escala de 6 pontos, 81,7% responderam de 4 a 6 que são exigentes no trabalho, e os itens escritos de forma negativa foram invertidos para formar o escore.</p>
+        <p class="meta">Métodos: frequências, porcentagens, mediana e média.</p>
+        <a class="btn btn-ghost" href="https://github.com/Victor-Marcellus/questionario-likert-descritiva">Ver relatório e código</a>
       </article>
 
       <article class="card">
-        <span class="tag">Painel interativo · serviço C</span>
-        <h3>Painel de nascimentos no Paraná</h3>
-        <p class="for">Para quem precisa mostrar dados a quem não é da estatística: banca, gestores, clientes.</p>
-        <p>Quem abre o painel escolhe filtros, como tipo de gravidez e idade da mãe, e os gráficos e a tabela se atualizam na hora.</p>
-        <p class="result"><strong>No exemplo:</strong> três abas (peso ao nascer, baixo peso e tabela) e indicadores que mudam conforme o filtro.</p>
-        <p class="meta">Ferramenta: R com Shiny, publicado com um link.</p>
-        <a class="btn btn-ghost" id="painel-link" href="https://github.com/Victor-Marcellus/painel-nascimentos-parana-2024">Ver painel e código</a>
+        <span class="tag">Saúde · serviço A</span>
+        <h3>Qual é o perfil de peso, atividade física e sono de adultos?</h3>
+        <p class="for">Para quem pesquisa saúde, nutrição, enfermagem ou educação física.</p>
+        <p>Análise descritiva de uma pesquisa de saúde com 7.235 adultos: IMC por sexo e faixa etária, prática de atividade física e horas de sono, com tabelas e gráficos.</p>
+        <p class="result"><strong>No exemplo:</strong> 69,3% dos adultos estavam com sobrepeso ou obesidade, e a prática de atividade física caía com a idade: de 59,6% (mulheres) e 69,3% (homens) aos 20 a 29 anos para 28,5% e 39,3% a partir dos 70.</p>
+        <p class="meta">Métodos: frequências, porcentagens, medidas-resumo e categorias de IMC.</p>
+        <a class="btn btn-ghost" href="https://github.com/Victor-Marcellus/perfil-saude-nhanes-descritiva">Ver relatório e código</a>
       </article>
 
       <article class="card">
@@ -188,6 +188,29 @@ footer{padding:28px 0 90px;font-size:14px;color:var(--muted)}
         <p class="result"><strong>No exemplo:</strong> não houve evidência de efeito da dieta nem do sexo. O relatório mostra como contar um resultado assim com honestidade: não achar efeito não prova que as dietas sejam iguais.</p>
         <p class="meta">Métodos: ANOVA com blocos, Tukey, Shapiro-Wilk e Bartlett.</p>
         <a class="btn btn-ghost" href="https://github.com/Victor-Marcellus/anova-suinos-dieta-sexo">Ver relatório e código</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Saúde · serviços A e B</span>
+        <h3>A sobrevida de pacientes com câncer de pulmão difere entre homens e mulheres?</h3>
+        <p class="for">Para quem pesquisa oncologia, medicina ou enfermagem, com pacientes acompanhados ao longo do tempo.</p>
+        <p>Perfil de 228 pacientes, curvas de sobrevida, teste log-rank e regressão de Cox ajustada por idade e estado funcional.</p>
+        <p class="result"><strong>No exemplo:</strong> a sobrevida mediana foi de 14,0 meses nas mulheres e 8,9 nos homens, e a diferença se manteve na regressão, ajustada por idade e estado funcional.</p>
+        <p class="meta">Métodos: Kaplan-Meier, log-rank e regressão de Cox.</p>
+        <a class="btn btn-ghost" href="https://github.com/Victor-Marcellus/sobrevida-cancer-pulmao">Ver relatório e código</a>
+      </article>
+
+      <article class="card">
+        <span class="tag">Saúde · projeto completo A + B + C</span>
+        <h3>Mais consultas de pré-natal, menos bebês com baixo peso?</h3>
+        <p class="for">Para quem pesquisa saúde coletiva, enfermagem, nutrição ou epidemiologia e quer relatório e painel da mesma base.</p>
+        <p>Perfil dos nascimentos no Paraná em 2024, comparação entre gestantes com e sem pré-natal (tabelas, gráficos e regressão) e um painel interativo com filtros.</p>
+        <p class="result"><strong>No exemplo:</strong> entre nascimentos únicos e a termo, o baixo peso ocorreu em 3,3% dos casos com 7 ou mais consultas e em 8,1% dos casos sem pré-natal.</p>
+        <p class="meta">Métodos: descritiva, qui-quadrado e regressão logística. Painel em R com Shiny, publicado com um link.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto">
+          <a class="btn btn-ghost" href="https://github.com/Victor-Marcellus/prenatal-peso-parana-2024">Ver relatório e código</a>
+          <a class="btn btn-ghost" id="painel-link" href="https://github.com/Victor-Marcellus/painel-nascimentos-parana-2024">Ver painel e código</a>
+        </div>
       </article>
     </div>
     <p class="note">Os resultados valem apenas para esses dados públicos e servem para mostrar o formato da entrega. Não são recomendações técnicas. O relatório da sua pesquisa segue a mesma estrutura.</p>
@@ -435,7 +458,7 @@ footer{padding:28px 0 90px;font-size:14px;color:var(--muted)}
 // (Os botões de WhatsApp e e-mail acima também têm o número e o e-mail no próprio endereço.)
 var WHATSAPP = "5543998389415";
 var EMAIL = "ra141350@uem.br";
-var LINK_PAINEL = "https://connect.posit.cloud/victor-marcellus";
+var LINK_PAINEL = "https://01a26e5c-6f2c-e87e-6e96-2088c39d4f11.share.connect.posit.cloud/"; // link do painel publicado
 
 if (LINK_PAINEL) {
   var a = document.getElementById("painel-link");
